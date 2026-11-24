@@ -11,6 +11,7 @@ class Board(defaultdict):
     
     #responsible for initializing the attributes of an already created instance
     def __init__(self, width=8, height=8, to_move=None, **kwds):
+        #sets up a brand-new, empty Board with dimensions with dimensions (width, height) and the active player (to_move)
         self.__dict__.update(width=width, height=height, to_move=to_move, **kwds)
     
     
@@ -18,12 +19,13 @@ class Board(defaultdict):
     # It is called before __init__
     def new(self, changes: dict, **kwds) -> 'Board':
         "Given a dict of {(x, y): contents} changes, return a new Board with the changes."
+        #creates a fresh Board instance
         board = Board(width=self.width, height=self.height, **kwds)
         #The update() method can be used with defaultdict to add items from another dictionary
         #For existing keys, their values are overwritten. 
         #For new keys, the defaultdict handles their creation with the specified values
-        board.update(self)
-        board.update(changes)
+        board.update(self) #copies all existing pieces from the current board
+        board.update(changes) #applies the new move
         return board
 
     def __missing__(self, loc):
